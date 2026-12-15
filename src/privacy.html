@@ -24,7 +24,7 @@
 
     <section id="stores">
       <h2>What it stores</h2>
-      <p>In Forge storage, scoped to your site: the cost projects, portfolios, roles, hourly rates, team memberships, expenses, revenue entries, budgets, milestones, cost accounts, custom attributes and saved reports that your users create, plus a short-lived cache of computed report totals and of prepaid hours balances (issue keys, dates and hours, with no user IDs) (recomputed every ~15 minutes, or sooner after a change that affects the numbers).</p>
+      <p>In Forge storage, scoped to your site: the cost projects, portfolios, roles, hourly rates, team memberships, expenses, revenue entries, budgets, milestones, cost accounts, custom attributes and saved reports that your users create, each person's own table settings (sort, filters, hidden columns, column widths), plus a short-lived cache of computed report totals and of prepaid hours balances (issue keys, dates and hours, with no user IDs) (recomputed every ~15 minutes, or sooner after a change that affects the numbers).</p>
       <div class="not-list">
         <span class="not-pill">passwords</span>
         <span class="not-pill">API tokens</span>
@@ -40,10 +40,10 @@
 
     <section id="personal-data">
       <h2>Personal data and closed accounts</h2>
-      <p>The only personal data the app stores is the Atlassian account ID and display name of people your users name in it: a project's owner and the people it is shared with, team members and their roles, the person a rate belongs to and who last changed it, a cost account's lead, a portfolio's owner and viewers, and the person chosen in a saved "by person" report. It stores no email address, password, payment detail or token.</p>
+      <p>The only personal data the app stores is the Atlassian account ID and display name of people your users name in it: a project's owner and the people it is shared with, team members and their roles, the person a rate belongs to and who last changed it, a cost account's lead, a portfolio's owner and viewers, the person chosen in a saved "by person" report, and the people someone picked in an owner or lead filter that the app remembers for them. It stores no email address, password, payment detail or token.</p>
       <p>As Atlassian requires of every app that stores personal data, the app checks this once a week through Atlassian's Personal data reporting API: it sends the account IDs it holds and Atlassian answers which accounts were closed or had their profile changed. Nothing else is sent, and no data leaves Atlassian's infrastructure.</p>
       <ul>
-        <li><strong>Closed account:</strong> the person is erased. Their team memberships, their own rates, their place in sharing lists and their name as an owner, lead or editor are removed, and a saved report filtered on them loses that filter. Rates, costs and projects themselves are kept; a project or portfolio that had them as owner is left without an owner, which a Jira site administrator can then manage.</li>
+        <li><strong>Closed account:</strong> the person is erased. Their team memberships, their own rates, their place in sharing lists and their name as an owner, lead or editor are removed, a saved report filtered on them loses that filter, their own table settings are deleted, and they are taken out of other people's remembered filters. Rates, costs and projects themselves are kept; a project or portfolio that had them as owner is left without an owner, which a Jira site administrator can then manage.</li>
         <li><strong>Changed profile:</strong> the stored display name is dropped, and filled in again the next time someone opens a screen that shows it, by looking it up as that user. The weekly check itself never reads Jira.</li>
         <li>Computed report totals, which contain people's names, are discarded whenever either happens and are rebuilt on the next view.</li>
       </ul>
