@@ -25,7 +25,7 @@ SITE = "Cost Tracker"
 # can find and describe the app correctly.
 BASE_URL = "https://" + (ROOT / "CNAME").read_text(encoding="utf-8").strip() + "/"
 LISTING_URL = 'https://marketplace.atlassian.com/apps/2743016176/cost-tracker-financial-budget-rates-and-profit-for-jira'
-APP_FULL_NAME = 'Cost Tracker by Vudia'
+APP_FULL_NAME = 'Cost Tracker'
 
 NAV = [
     ("Start", [("index", "Overview"), ("quick-start", "Quick start")]),
@@ -54,10 +54,10 @@ TEMPLATE = """<!doctype html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:image" content="{social}">
-<meta property="og:image:alt" content="Cost Tracker for Jira: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin">
+<meta property="og:image:alt" content="Cost Tracker: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{social}">
-<meta name="twitter:image:alt" content="Cost Tracker for Jira: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin">
+<meta name="twitter:image:alt" content="Cost Tracker: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin">
 {head_extra}<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLG2699H0J"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
