@@ -20,7 +20,7 @@ Support: info@vudia.site
 - [Cost projects and scope](https://cost.vudia.site/projects.html): Create and manage cost projects: what a scope is, the project tabs, the Projects table, statuses, attributes and changing the type or currency.
 - [Expenses](https://cost.vudia.site/expenses.html): Record costs that do not come from logged time, one-off or recurring, and see them counted in actual cost and the forecast.
 - [Revenue and profit](https://cost.vudia.site/revenue.html): Track what a project earns, by billable hours or as a fixed price, and see profit and margin next to cost.
-- [Budget and milestones](https://cost.vudia.site/budget.html): Set a budget, plan spend over time with milestones, and read the Overview's progress against schedule, scope and cost.
+- [Budget and milestones](https://cost.vudia.site/budget.html): Set a budget, plan spend over time with milestones, read the Overview's progress and forecast, and close finished months.
 - [Cost accounts](https://cost.vudia.site/accounts.html): Named buckets of work, such as CAPEX and OPEX or a client, defined by JQL, that can carry their own rates and receive expenses.
 - [Prepaid hours](https://cost.vudia.site/prepaid-hours.html): Give a cost account a package of hours the customer has paid for, monthly or as one block, and track what is used, what is left and when it runs out.
 - [Portfolios](https://cost.vudia.site/portfolios.html): Group several cost projects for a combined view of cost, budget and team.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budget and milestones · Cost Tracker documentation</title>
-<meta name="description" content="Set a budget, plan spend over time with milestones, and read the Overview&#x27;s progress against schedule, scope and cost.">
+<meta name="description" content="Set a budget, plan spend over time with milestones, read the Overview&#x27;s progress and forecast, and close finished months.">
 <link rel="canonical" href="https://cost.vudia.site/budget.html">
 <meta property="og:image" content="https://cost.vudia.site/assets/social.png">
 <meta property="og:image:alt" content="Cost Tracker: a project Overview with budget, actual cost, budget remaining, revenue and profit with margin">
@@ -77,7 +77,7 @@ gtag('config', 'G-HLG2699H0J');
   <main id="content">
     <div class="crumb"><a href="index.html">Docs</a> / Guides</div>
     <h1>Budget and milestones</h1>
-    <p class="subtitle">Set a budget, plan spend over time with milestones, and read the Overview&#x27;s progress against schedule, scope and cost.</p>
+    <p class="subtitle">Set a budget, plan spend over time with milestones, read the Overview&#x27;s progress and forecast, and close finished months.</p>
     <h2 id="budget">Budget<a class="h-anchor" href="#budget" aria-label="Link to this section">#</a></h2>
     <p>A budget is optional. Set it in <strong>Settings → General → Schedule and budget</strong>. On a monetary project the budget is an amount in the project's currency; on a time-based project it is a number of hours. With no budget, remaining budget and progress show a dash instead of a misleading figure.</p>
     <p>On a fixed-price project the budget is also the project's revenue. See <a href="revenue.html">Revenue and profit</a>.</p>
@@ -106,9 +106,33 @@ gtag('config', 'G-HLG2699H0J');
     <p>Two lines can appear under the bars:</p>
     <ul>
       <li><strong>Plan to date</strong> (when milestones exist): what the plan says should have been spent by now, what was spent, and the difference, shown as "ahead of plan" (spent more than planned), "under plan" or "exactly on plan".</li>
-      <li><strong>Forecast by the end date</strong> (when recurring expenses exist): actual cost plus the recurring expenses still to come, and by how much that would exceed the budget.</li>
     </ul>
-    <p>The monthly cost chart shows labor and expenses per month, and an <em>Accounts</em> card splits cost by account category such as CAPEX and OPEX. If the scope was capped at the 500-issue limit, the Overview says so under the figures.</p>
+    <p>The monthly cost chart shows labor and expenses per month, and an <em>Accounts</em> card splits cost by account category such as CAPEX and OPEX. If the scope was capped at the 2,000-issue limit, the Overview says so under the figures.</p>
+
+    <h2 id="forecast">Forecast<a class="h-anchor" href="#forecast" aria-label="Link to this section">#</a></h2>
+    <p>The <strong>Forecast</strong> card on the Overview answers two questions: where will this project end up, and when does the budget run out at the current pace. It reads Jira's <em>Remaining estimate</em> on every issue that is not done yet.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Figure</th><th>How it is worked out</th></tr>
+      <tr><td class="f">Cost to finish</td><td>Each open issue's remaining estimate, priced at what an hour of its assignee costs today: their own rate, then the issue's cost account, their role, the project default (see <a href="rates.html">Rates</a>). An unassigned issue skips the personal rate. On a time-based project this is <em>Hours to finish</em>.</td></tr>
+      <tr><td class="f">At completion</td><td>Actual cost so far, plus cost to finish, plus recurring expenses still to come before the end date. Under it: by how much that is over or under the budget.</td></tr>
+      <tr><td class="f">Spent per week</td><td>Labor cost (or hours) logged over the last 4 weeks, divided by 4. Today is left out, since it is still being logged.</td></tr>
+      <tr><td class="f">Budget runs out</td><td>The day the remaining budget is used up at that weekly pace. "Already used up" when actual cost has passed the budget, "No time logged lately" when the pace is zero, and "In over 3 years" when the pace is too slow for a date to mean much. Shown only when the project has a budget.</td></tr>
+    </table></div>
+    <p>A line under the figures says how many open issues have a remaining estimate. Issues without one add nothing to the forecast, so if many are unestimated, the real cost to finish is higher than shown.</p>
+    <div class="example">
+      <strong>Example</strong>
+      <p>Budget $20,000, actual cost $12,000. Three open issues have 10, 6 and 4 hours remaining, assigned to people at $80, $80 and $60 an hour: cost to finish is $1,520. A $500 monthly licence has two more months to run before the end date, so at completion is $14,520, $5,480 under budget. Over the last 4 weeks the team logged $6,000 of labor, so $1,500 a week: the remaining $8,000 lasts about 37 days.</p>
+    </div>
+
+    <h2 id="month-close">Month close<a class="h-anchor" href="#month-close" aria-label="Link to this section">#</a></h2>
+    <p>Finance usually reports a month once it is over. If someone then logs work into that month, the reported figure quietly changes. <strong>Month close</strong> at the bottom of the Overview catches that.</p>
+    <ul>
+      <li>The list shows the last 12 finished months with their cost (or hours). The current month cannot be closed.</li>
+      <li><strong>Close month</strong> keeps the month's hours, labor cost and expenses as they stand right now. The app rescans Jira first, so what is kept is never out of date.</li>
+      <li>If a worklog or expense dated in a closed month is added, changed or deleted later, the month is marked in red: "Changed after closing on Dec 2, 2026: +3.5h, +$280 labor".</li>
+      <li><strong>Accept changes</strong> keeps the new figures as the closed ones. <strong>Reopen</strong> removes the closing.</li>
+    </ul>
+    <p>Closing a month does not stop anyone from logging time into it; Jira decides that. Rate changes dated into a closed month show up the same way, as a change. Only people who can edit the project can close and reopen months; everyone who can see it sees the marks.</p>
 
     <div class="callout"><p><strong>Step-by-step guide:</strong> <a href="https://vudia.site/blog/budget-milestones-jira/">See an overspend before the end date: budget milestones in Jira</a> on the Vudia blog.</p></div>
     <div class="pagenav"><a class="prev" href="revenue.html"><small>Previous</small>Revenue and profit</a><a class="next" href="accounts.html"><small>Next</small>Cost accounts</a></div>
@@ -120,6 +144,8 @@ gtag('config', 'G-HLG2699H0J');
     <a href="#budget">Budget</a>
     <a href="#milestones-a-plan-of-spend-over-time">Milestones: a plan of spend over time</a>
     <a href="#reading-the-overview">Reading the Overview</a>
+    <a href="#forecast">Forecast</a>
+    <a href="#month-close">Month close</a>
   </nav>
 </div>
 <script src="assets/site.js"></script>

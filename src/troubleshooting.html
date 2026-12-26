@@ -12,8 +12,8 @@
   <tr><td>Is a rate set to 0 on purpose?</td><td>0 is a real rate (unpaid work) and does not trigger the banner. Clear the field to fall back to the next level.</td></tr>
 </table></div>
 
-<h3>Totals look incomplete or "first 500 of about N issues"</h3>
-<p><strong>Cause:</strong> a project reads at most 500 issues. <strong>Fix:</strong> split the project by Jira space or by period. See <a href="limits.html#if-a-project-is-over-500-issues">Limits and behaviour</a>.</p>
+<h3>Totals look incomplete or "first 2,000 of about N issues"</h3>
+<p><strong>Cause:</strong> a project reads at most 2,000 issues, and stops early if Jira answers too slowly. <strong>Fix:</strong> if Jira was slow, press <strong>Refresh</strong> on the Overview later; if the scope is bigger than 2,000 issues, split the project by Jira space or by period. See <a href="limits.html#if-a-project-is-over-2-000-issues">Limits and behaviour</a>.</p>
 
 <h3>I changed a rate and old numbers moved</h3>
 <p><strong>Cause:</strong> the change had no <em>Effective from</em> date, so it applied to all hours. <strong>Fix:</strong> to keep history, set the rate again with an <em>Effective from</em> date (a rate can have several periods); set the earlier rate on its own start date. See <a href="rates.html#rates-that-change-over-time">Rates that change over time</a>.</p>
